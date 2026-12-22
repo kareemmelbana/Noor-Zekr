@@ -1520,6 +1520,88 @@ html:has(.site[data-theme="light"]) body {
   font-weight: 700;
 }
 
+.site .ramadan-countdown {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+  width: min(100%, 330px);
+  padding: 10px 12px;
+  border: 1px solid var(--line-gold);
+  border-radius: 17px;
+  background:
+    radial-gradient(
+      100% 140% at 100% 0%,
+      color-mix(in oklab, var(--gold) 16%, transparent),
+      transparent 75%
+    ),
+    var(--surface);
+  color: var(--ink);
+  text-align: start;
+  transition:
+    border-color 180ms ease,
+    transform 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.site .ramadan-countdown:hover {
+  border-color: var(--gold);
+  box-shadow: 0 10px 24px -20px color-mix(in oklab, var(--deep) 60%, transparent);
+  transform: translateY(-1px);
+}
+
+.site .ramadan-countdown-icon {
+  display: grid;
+  place-items: center;
+  width: 39px;
+  height: 39px;
+  border: 1px solid var(--line-gold);
+  border-radius: 13px;
+  background: color-mix(in oklab, var(--gold) 14%, var(--surface));
+  color: var(--gold-ink);
+}
+
+.site .ramadan-countdown-copy {
+  display: grid;
+  min-width: 0;
+  gap: 2px;
+}
+
+.site .ramadan-countdown-copy strong {
+  color: var(--deep);
+  font-size: 0.88rem;
+}
+
+.site .ramadan-countdown-copy small {
+  color: var(--muted-ink);
+  font-size: 0.69rem;
+  font-weight: 400;
+  line-height: 1.55;
+  white-space: normal;
+}
+
+.site .ramadan-countdown-number {
+  display: grid;
+  place-items: center;
+  min-width: 44px;
+  min-height: 44px;
+  padding-inline: 5px;
+  border-radius: 14px;
+  background: color-mix(in oklab, var(--gold) 15%, var(--surface));
+  color: var(--gold-ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.site .ramadan-countdown-number b {
+  font-size: 1.13rem;
+  line-height: 1.2;
+}
+
+.site .ramadan-countdown-number small {
+  font-size: 0.62rem;
+  line-height: 1.2;
+}
+
 @media (max-width: 700px) {
   .site .adhkar-page .adhkar-intro {
     min-height: 0;
@@ -1600,6 +1682,10 @@ html:has(.site[data-theme="light"]) body {
   .site .tasbih-list-heading {
     align-items: flex-start;
     flex-direction: column;
+  }
+
+  .site .ramadan-countdown {
+    width: min(100%, 360px);
   }
 }
 
