@@ -1,0 +1,1627 @@
+/*
+ * Theme layer for نور وذِكر: «ليل زمردي وذهبي».
+ * site.css and study.css hold layout; every colour there points at the tokens defined here,
+ * so both themes are driven from this file. Loaded last in __root.tsx.
+ */
+@font-face {
+  font-family: "Noor Display";
+  src: url("/fonts/ElMessiri.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+}
+
+/* ---------- Tokens ---------- */
+:root,
+.site {
+  --display: "Noor Display", "Noor Arabic", Tahoma, sans-serif;
+  /* Light: warm ivory manuscript */
+  --paper: #f5eedd;
+  --paper-glow-a: #e9dcb8;
+  --paper-glow-b: #d5e6da;
+  --surface: #fffaf0;
+  --surface-2: #f8f0dd;
+  --tint: #e3eee4;
+  --tint-strong: #c6dccb;
+  --tint-gold: #f4e6c4;
+  --line: #e2d6ba;
+  --line-strong: #2f6a57;
+  --line-gold: #d6b87c;
+  --ink: #1b3a32;
+  --muted-ink: #5c6f65;
+  --deep: #0f3b30;
+  --green: #1e5d4d;
+  --gold: #c99a4a;
+  --gold-bright: #e3bd76;
+  --gold-ink: #8a5d18;
+  --panel: #0f3b30;
+  --panel-2: #1c5a49;
+  --on-panel: #fff6e0;
+  --sage: #2f7a55;
+  --sand: #a8731f;
+  --sky: #2f7479;
+  --rose: #a35546;
+  --heading-grad: linear-gradient(120deg, #0f3b30 20%, #1e6a55 60%, #8a5d18 110%);
+  --card-shadow: 0 1px 0 #ffffffb3 inset, 0 18px 40px -24px #3a2c0a47, 0 2px 6px -2px #3a2c0a1f;
+  --card-shadow-hover: 0 1px 0 #ffffffb3 inset, 0 26px 50px -22px #3a2c0a66, 0 0 0 1px #c99a4a66;
+  --glass: #fffaf0cc;
+  --pattern-opacity: 0.5;
+  --radius-card: 22px;
+}
+.site[data-theme="dark"] {
+  --paper: #050f0c;
+  --paper-glow-a: #3d2f10;
+  --paper-glow-b: #0f4a3b;
+  --surface: #0b1c17;
+  --surface-2: #10261f;
+  --tint: #143229;
+  --tint-strong: #1e4a3c;
+  --tint-gold: #2c2512;
+  --line: #1d3a30;
+  --line-strong: #5fae90;
+  --line-gold: #6f5a2d;
+  --ink: #ece4d0;
+  --muted-ink: #9db0a5;
+  --deep: #f6eed9;
+  --green: #86d6b3;
+  --gold: #d9b26a;
+  --gold-bright: #f1d291;
+  --gold-ink: #e8c684;
+  --panel: #0e382e;
+  --panel-2: #185242;
+  --sage: #7fd0a4;
+  --sand: #e6c079;
+  --sky: #85cfd1;
+  --rose: #ecab98;
+  --heading-grad: linear-gradient(120deg, #fff6e0 10%, #f1d291 55%, #c99a4a 105%);
+  --card-shadow: 0 1px 0 #ffffff0d inset, 0 24px 50px -28px #000000d9, 0 2px 8px -2px #00000066;
+  --card-shadow-hover:
+    0 1px 0 #ffffff14 inset, 0 30px 60px -26px #000, 0 0 0 1px #d9b26a80, 0 0 34px -8px #d9b26a59;
+  --glass: #071511c7;
+  --pattern-opacity: 1;
+  color-scheme: dark;
+}
+html:has(.site[data-theme="dark"]) body {
+  background: #050f0c;
+}
+html:has(.site[data-theme="light"]) body {
+  background: #f5eedd;
+}
+
+.site .tone-sage {
+  --tone-fg: var(--sage);
+}
+.site .tone-sand {
+  --tone-fg: var(--sand);
+}
+.site .tone-blue {
+  --tone-fg: var(--sky);
+}
+.site .tone-rose {
+  --tone-fg: var(--rose);
+}
+.site :is(.tone-sage, .tone-sand, .tone-blue, .tone-rose) {
+  --tone-bg: color-mix(in oklab, var(--tone-fg) 15%, var(--surface));
+}
+
+/* ---------- Canvas ---------- */
+.site {
+  position: relative;
+  isolation: isolate;
+  background: var(--paper);
+  color: var(--ink);
+  transition:
+    background 0.4s ease,
+    color 0.4s ease;
+}
+.site::before,
+.site::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+.site::before {
+  background:
+    radial-gradient(
+      60vw 46vh at 88% -8%,
+      color-mix(in oklab, var(--paper-glow-b) 70%, transparent),
+      transparent 70%
+    ),
+    radial-gradient(
+      48vw 40vh at 6% 4%,
+      color-mix(in oklab, var(--paper-glow-a) 60%, transparent),
+      transparent 70%
+    ),
+    radial-gradient(
+      70vw 50vh at 50% 110%,
+      color-mix(in oklab, var(--paper-glow-b) 45%, transparent),
+      transparent 70%
+    );
+}
+.site::after {
+  opacity: var(--pattern-opacity);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96'%3E%3Cg fill='none' stroke='%23c99a4a' stroke-opacity='.11' stroke-width='1'%3E%3Crect x='28' y='28' width='40' height='40'/%3E%3Crect x='28' y='28' width='40' height='40' transform='rotate(45 48 48)'/%3E%3Ccircle cx='48' cy='48' r='9'/%3E%3Cpath d='M0 48h20M76 48h20M48 0v20M48 76v20'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 96px 96px;
+  mask-image: linear-gradient(to bottom, #000 0%, transparent 62%);
+}
+.site ::selection {
+  background: color-mix(in oklab, var(--gold) 45%, transparent);
+}
+.site :focus-visible {
+  outline: 2px solid var(--gold-bright);
+  outline-offset: 3px;
+}
+.site * {
+  scrollbar-color: color-mix(in oklab, var(--gold) 55%, transparent) transparent;
+}
+
+/* ---------- Type ---------- */
+.site :is(h1, h2, h3, h4),
+.site .brand-copy strong,
+.site .streak-number strong,
+.site .counter-number {
+  font-family: var(--display);
+  letter-spacing: 0;
+}
+.site :is(h1, h2) {
+  font-weight: 700;
+}
+.site .today-heading h1,
+.site .page-intro h1,
+.site .section-heading h2 {
+  background: var(--heading-grad);
+  background-clip: text;
+  color: transparent;
+  padding-block: 0.12em;
+}
+.site .today-heading h1 {
+  font-size: clamp(2.3rem, 5.6vw, 4.4rem);
+  line-height: 1.35;
+}
+.site .section-heading h2 {
+  font-size: clamp(1.9rem, 4.2vw, 3.2rem);
+  line-height: 1.4;
+}
+.site .eyebrow {
+  color: var(--gold-ink);
+  font-weight: 700;
+  letter-spacing: 0;
+}
+.site .eyebrow-dot {
+  background: var(--gold);
+  box-shadow: 0 0 0 4px color-mix(in oklab, var(--gold) 22%, transparent);
+}
+
+/* ---------- Header ---------- */
+.site .site-header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: var(--glass);
+  backdrop-filter: blur(18px) saturate(1.4);
+  border-bottom: 1px solid transparent;
+  border-image: linear-gradient(
+      to left,
+      transparent,
+      var(--line-gold) 20%,
+      var(--gold) 50%,
+      var(--line-gold) 80%,
+      transparent
+    )
+    1;
+}
+.site .brand-mark {
+  background: linear-gradient(145deg, #1c5a49, #0b2a22);
+  color: #f1d291;
+  border: 1px solid #d9b26a99;
+  border-radius: 15px;
+  box-shadow:
+    0 0 0 4px color-mix(in oklab, var(--gold) 14%, transparent),
+    0 8px 20px -8px #000000a6;
+}
+.site .brand-copy strong {
+  font-size: 27px;
+  line-height: 1.3;
+  background: var(--heading-grad);
+  background-clip: text;
+  color: transparent;
+}
+.site .brand-copy small {
+  color: var(--muted-ink);
+}
+.site .main-nav a {
+  position: relative;
+  color: var(--muted-ink);
+  border-radius: 999px;
+  transition:
+    color 0.2s,
+    background 0.2s;
+}
+.site .main-nav a:hover {
+  background: color-mix(in oklab, var(--gold) 12%, transparent);
+  color: var(--deep);
+}
+.site .main-nav a.nav-active {
+  background: color-mix(in oklab, var(--gold) 16%, transparent);
+  color: var(--gold-ink);
+  box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--gold) 45%, transparent);
+}
+.site .header-library {
+  background: linear-gradient(135deg, var(--gold-bright), var(--gold));
+  color: #1d2a1f;
+  border: 0;
+  border-radius: 999px;
+  font-weight: 700;
+  box-shadow: 0 8px 20px -10px var(--gold);
+  transition:
+    transform 0.2s,
+    box-shadow 0.2s;
+}
+.site .header-library:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 12px 26px -10px var(--gold);
+}
+.site .install-trigger,
+.site .site-header .theme-toggle,
+.site .menu-toggle {
+  background: color-mix(in oklab, var(--surface) 70%, transparent);
+  border: 1px solid var(--line);
+  color: var(--ink);
+  border-radius: 999px;
+  transition:
+    border-color 0.2s,
+    color 0.2s,
+    transform 0.2s;
+}
+.site .install-trigger:hover,
+.site .site-header .theme-toggle:hover,
+.site .menu-toggle:hover {
+  border-color: var(--gold);
+  color: var(--gold-ink);
+}
+.site .site-header .theme-toggle:hover svg {
+  transform: rotate(-18deg);
+}
+.site .site-header .theme-toggle svg {
+  transition: transform 0.3s;
+}
+
+/* ---------- Surfaces ---------- */
+.site
+  :is(
+    .visitor-guide,
+    .streak-panel,
+    .ritual-card,
+    .prayer-log,
+    .library-group,
+    .page-intro,
+    .quran-sidebar,
+    .quran-reader,
+    .guide-panel,
+    .adhkar-list-section,
+    .dhikr-card,
+    .dua-card,
+    .reading-entry,
+    .bookmark-list,
+    .prayer-preview,
+    .verse-banner,
+    .daily-dashboard,
+    .adhkar-bottom-card,
+    .duas-note,
+    .duas-bottom-link,
+    .occasion-card,
+    .khatma-card,
+    .tasbih-panel,
+    .verse-player,
+    .today-calendar-link,
+    .library-search,
+    .dashboard-history
+  ) {
+  background: linear-gradient(
+    180deg,
+    color-mix(in oklab, var(--surface) 92%, var(--gold) 0%),
+    var(--surface)
+  );
+  border: 1px solid var(--line);
+  box-shadow: var(--card-shadow);
+}
+.site
+  :is(
+    .visitor-guide,
+    .streak-panel,
+    .prayer-log,
+    .library-group,
+    .page-intro,
+    .quran-sidebar,
+    .quran-reader,
+    .guide-panel,
+    .adhkar-list-section,
+    .prayer-hero
+  ) {
+  border-radius: var(--radius-card);
+}
+.site
+  :is(
+    .ritual-card,
+    .library-link,
+    .dhikr-card,
+    .dua-card,
+    .occasion-card,
+    .khatma-card,
+    .today-calendar-link,
+    .reading-entry,
+    .duas-bottom-link
+  ) {
+  transition:
+    transform 0.25s cubic-bezier(0.2, 0.7, 0.2, 1),
+    box-shadow 0.25s,
+    border-color 0.25s,
+    background 0.25s;
+}
+.site
+  :is(
+    .ritual-card,
+    .dua-card,
+    .occasion-card,
+    .khatma-card,
+    .today-calendar-link,
+    .reading-entry,
+    .duas-bottom-link
+  ):hover {
+  transform: translateY(-3px);
+  border-color: var(--line-gold);
+  box-shadow: var(--card-shadow-hover);
+}
+.site .dhikr-card:hover {
+  border-color: var(--line-gold);
+}
+
+/* Icon tiles */
+.site
+  :is(
+    .section-icon,
+    .library-icon,
+    .visitor-guide-icon,
+    .library-heading-icon,
+    .intro-symbol,
+    .streak-icon,
+    .adhkar-bottom-icon,
+    .verse-icon
+  ) {
+  background: var(--tone-bg, color-mix(in oklab, var(--gold) 14%, var(--surface)));
+  color: var(--tone-fg, var(--gold-ink));
+  border: 1px solid color-mix(in oklab, var(--tone-fg, var(--gold)) 30%, transparent);
+  border-radius: 14px;
+}
+
+/* ---------- Home: heading ---------- */
+.site .today-heading {
+  padding-top: 18px;
+}
+.site .today-date > span {
+  color: var(--muted-ink);
+}
+.site .today-calendar-link {
+  border-radius: 18px;
+  color: var(--ink);
+}
+.site .today-calendar-link svg {
+  color: var(--gold-ink);
+}
+.site .today-calendar-link strong {
+  color: var(--deep);
+}
+.site .today-calendar-link small {
+  color: var(--muted-ink);
+}
+
+/* ---------- Home: prayer hero ---------- */
+.site .prayer-hero {
+  border: 1px solid #d9b26a73;
+  background:
+    radial-gradient(90% 120% at 100% 0%, #2a7a63 0%, transparent 55%),
+    radial-gradient(70% 90% at 0% 100%, #6b4f1699 0%, transparent 60%),
+    linear-gradient(120deg, #0f4336, #06211b 85%);
+  box-shadow:
+    0 1px 0 #ffffff24 inset,
+    0 40px 80px -40px #000000cc,
+    0 0 60px -20px #d9b26a4d;
+  overflow: hidden;
+}
+.site .prayer-hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(105deg, transparent 40%, #ffffff12 50%, transparent 60%);
+  background-size: 250% 100%;
+  animation: noor-sheen 7s ease-in-out infinite;
+}
+.site .prayer-hero h2 {
+  font-size: clamp(2.4rem, 5.2vw, 4rem);
+  line-height: 1.4;
+  background: linear-gradient(120deg, #fff6e0, #f1d291 60%, #d9b26a);
+  background-clip: text;
+  color: transparent;
+}
+.site .hero-eyebrow {
+  border-color: #d9b26a73;
+  background: #d9b26a1f;
+  color: #f1d291;
+}
+.site .next-clock {
+  background: #04120fb3;
+  border: 1px solid #d9b26a66;
+  border-radius: 18px;
+  backdrop-filter: blur(8px);
+  box-shadow: 0 0 30px -10px #d9b26a80;
+}
+.site .next-clock strong {
+  font-variant-numeric: tabular-nums;
+  color: #f1d291;
+  text-shadow: 0 0 22px #d9b26a80;
+}
+.site .hero-time {
+  border-radius: 16px;
+  border-color: #ffffff24;
+  background: #ffffff0f;
+  backdrop-filter: blur(6px);
+  transition:
+    transform 0.25s,
+    background 0.25s;
+}
+.site .hero-time:hover {
+  transform: translateY(-2px);
+  background: #ffffff1a;
+}
+.site .hero-time strong {
+  font-variant-numeric: tabular-nums;
+}
+.site .hero-time.active {
+  background: linear-gradient(145deg, #f1d291, #d9b26a);
+  border-color: #f1d291;
+  box-shadow: 0 12px 30px -12px #d9b26ad9;
+}
+.site .hero-time.active :is(span, strong) {
+  color: #14261d;
+}
+
+/* ---------- Home: streak ---------- */
+.site .streak-panel {
+  background:
+    radial-gradient(
+      120% 90% at 0% 0%,
+      color-mix(in oklab, var(--gold) 20%, transparent),
+      transparent 60%
+    ),
+    var(--surface);
+  border-color: var(--line-gold);
+}
+.site .streak-number strong {
+  background: linear-gradient(160deg, var(--gold-bright), var(--gold-ink));
+  background-clip: text;
+  color: transparent;
+  font-size: clamp(3rem, 6vw, 4.2rem);
+  line-height: 1.2;
+}
+.site .streak-number span,
+.site .streak-panel .eyebrow {
+  color: var(--gold-ink);
+}
+.site .streak-panel > p,
+.site .week-day small,
+.site .streak-breakdown {
+  color: var(--muted-ink);
+}
+.site .streak-breakdown {
+  border-color: var(--line);
+}
+.site .streak-breakdown b {
+  color: var(--gold-ink);
+}
+.site .week-circle {
+  background: var(--surface-2);
+  border-color: var(--line-gold);
+  color: var(--gold-ink);
+}
+.site .week-circle.current {
+  box-shadow: 0 0 0 3px color-mix(in oklab, var(--gold) 28%, transparent);
+}
+.site :is(.week-circle.done, .ritual-check.done, .prayer-log-button.done) {
+  background: linear-gradient(145deg, var(--gold-bright), var(--gold));
+  border-color: var(--gold-bright);
+  color: #14261d;
+  box-shadow: 0 8px 18px -8px var(--gold);
+}
+
+/* ---------- Home: rituals + prayer log ---------- */
+.site .progress-pill {
+  background: color-mix(in oklab, var(--gold) 14%, var(--surface));
+  border: 1px solid var(--line-gold);
+  color: var(--gold-ink);
+  border-radius: 999px;
+}
+.site .ritual-card {
+  border-radius: 20px;
+  position: relative;
+  overflow: hidden;
+}
+.site .ritual-card::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: 0;
+  top: 18%;
+  bottom: 18%;
+  width: 3px;
+  border-radius: 3px;
+  background: var(--tone-fg);
+  opacity: 0.85;
+}
+.site .ritual-open {
+  color: var(--deep);
+}
+.site .ritual-copy small,
+.site .storage-note {
+  color: var(--muted-ink);
+}
+.site .ritual-check,
+.site .prayer-log-button {
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  color: var(--muted-ink);
+  transition:
+    transform 0.15s,
+    border-color 0.2s,
+    background 0.2s;
+}
+.site :is(.ritual-check, .prayer-log-button):hover {
+  border-color: var(--gold);
+  color: var(--gold-ink);
+}
+.site :is(.ritual-check, .prayer-log-button, .dhikr-counter, .tasbih-button):active {
+  transform: scale(0.94);
+}
+.site .prayer-log-button {
+  border-radius: 999px;
+}
+.site .prayer-log h2 {
+  color: var(--deep);
+}
+.site .dashboard-history {
+  border-radius: 18px;
+  padding-inline: 18px;
+}
+.site .dashboard-history summary {
+  color: var(--gold-ink);
+}
+.site .history-day {
+  background: var(--surface-2);
+  border-color: var(--line);
+  color: var(--ink);
+}
+
+/* ---------- Library ---------- */
+.site .library-hub {
+  border-color: var(--line);
+}
+.site .library-intro {
+  color: var(--muted-ink);
+}
+.site .library-search {
+  border-radius: 999px;
+  color: var(--muted-ink);
+}
+.site .library-search:focus-within {
+  border-color: var(--gold);
+  box-shadow:
+    var(--card-shadow),
+    0 0 0 4px color-mix(in oklab, var(--gold) 20%, transparent);
+}
+.site .library-search input {
+  background: transparent;
+  color: var(--ink);
+}
+.site .library-search input::placeholder {
+  color: var(--muted-ink);
+}
+.site .library-group-heading h3 {
+  color: var(--deep);
+}
+.site .library-group-heading p {
+  color: var(--muted-ink);
+}
+.site .group-line {
+  background: linear-gradient(to bottom, var(--tone-fg), transparent);
+}
+.site .library-link {
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+}
+.site .library-link:hover {
+  background: color-mix(in oklab, var(--tone-fg, var(--gold)) 10%, var(--surface));
+  border-color: color-mix(in oklab, var(--tone-fg, var(--gold)) 55%, transparent);
+  transform: translateY(-2px);
+  box-shadow: var(--card-shadow);
+}
+.site .library-link strong {
+  color: var(--deep);
+}
+.site .library-link small {
+  color: var(--muted-ink);
+}
+.site .library-arrow {
+  color: var(--muted-ink);
+  transition: transform 0.25s;
+}
+.site .library-link:hover .library-arrow {
+  transform: translateX(-4px);
+  color: var(--tone-fg, var(--gold-ink));
+}
+
+/* ---------- Inner pages ---------- */
+.site .section-breadcrumb {
+  color: var(--muted-ink);
+}
+.site .page-intro {
+  position: relative;
+  overflow: hidden;
+  border-color: var(--line-gold);
+  background:
+    radial-gradient(
+      70% 140% at 100% 0%,
+      color-mix(in oklab, var(--panel-2) 26%, transparent),
+      transparent 60%
+    ),
+    radial-gradient(
+      60% 120% at 0% 100%,
+      color-mix(in oklab, var(--gold) 20%, transparent),
+      transparent 60%
+    ),
+    var(--surface);
+}
+.site .page-intro p {
+  color: var(--muted-ink);
+}
+.site .quran-stat {
+  background: color-mix(in oklab, var(--gold) 12%, var(--surface));
+  border: 1px solid var(--line-gold);
+  color: var(--gold-ink);
+  border-radius: 18px;
+}
+.site :is(.adhkar-tab, .guide-tabs a, .occasion-filters button) {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  color: var(--ink);
+  border-radius: 999px;
+  transition:
+    border-color 0.2s,
+    background 0.2s,
+    color 0.2s,
+    transform 0.2s;
+}
+.site :is(.adhkar-tab, .guide-tabs a, .occasion-filters button):hover {
+  border-color: var(--gold);
+  color: var(--gold-ink);
+  background: var(--surface);
+}
+.site
+  :is(
+    .adhkar-tab.is-active,
+    .guide-tabs a.is-active,
+    .occasion-filters button[aria-pressed="true"]
+  ) {
+  background: linear-gradient(135deg, var(--gold-bright), var(--gold));
+  border-color: var(--gold-bright);
+  color: #14261d;
+  box-shadow: 0 10px 22px -12px var(--gold);
+}
+.site .dhikr-card,
+.site .dua-card {
+  border-radius: 20px;
+}
+.site :is(.dhikr-text, .dua-text, .ayah-flow, .tafsir-verse) {
+  color: var(--deep);
+}
+.site .dhikr-counter {
+  background: color-mix(in oklab, var(--gold) 12%, var(--surface));
+  border: 1px solid var(--line-gold);
+  color: var(--gold-ink);
+  border-radius: 18px;
+  transition:
+    transform 0.15s,
+    box-shadow 0.2s,
+    background 0.2s;
+}
+.site .dhikr-counter:hover {
+  background: color-mix(in oklab, var(--gold) 22%, var(--surface));
+  box-shadow: 0 0 0 4px color-mix(in oklab, var(--gold) 16%, transparent);
+}
+.site .dhikr-counter .counter-label {
+  color: var(--muted-ink);
+}
+.site .surah-option {
+  border-radius: 14px;
+  transition: background 0.2s;
+}
+.site .surah-option:hover {
+  background: color-mix(in oklab, var(--gold) 9%, transparent);
+}
+.site .surah-option.is-selected {
+  background: color-mix(in oklab, var(--gold) 16%, var(--surface));
+  box-shadow: inset 0 0 0 1px var(--line-gold);
+}
+.site .surah-order {
+  background: color-mix(in oklab, var(--gold) 14%, var(--surface));
+  color: var(--gold-ink);
+  border: 1px solid var(--line-gold);
+}
+.site
+  :is(
+    .surah-search,
+    .guide-panel select,
+    .guide-panel input,
+    .verse-player select,
+    .custom-dhikr-form input,
+    .zakat-form input
+  ) {
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  color: var(--ink);
+}
+.site
+  :is(.surah-search, .guide-panel select, .guide-panel input, .verse-player select):focus-within {
+  border-color: var(--gold);
+}
+.site .surah-search input {
+  background: transparent;
+  color: var(--ink);
+}
+.site
+  :is(
+    .secondary-button,
+    .resume-link,
+    .complete-activity,
+    .reset-counts,
+    .load-more,
+    .font-controls button,
+    .verse-player-controls button
+  ) {
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  color: var(--ink);
+  transition:
+    border-color 0.2s,
+    color 0.2s,
+    background 0.2s;
+}
+.site
+  :is(
+    .secondary-button,
+    .resume-link,
+    .complete-activity,
+    .reset-counts,
+    .load-more,
+    .font-controls button,
+    .verse-player-controls button
+  ):hover {
+  border-color: var(--gold);
+  color: var(--gold-ink);
+}
+.site .verse-player-controls .play-control,
+.site .tasbih-button {
+  background: linear-gradient(145deg, var(--gold-bright), var(--gold));
+  border-color: var(--gold-bright);
+  color: #14261d;
+  box-shadow: 0 12px 26px -12px var(--gold);
+}
+.site .ayah-number {
+  color: var(--gold-ink);
+  border-color: var(--gold);
+}
+.site .ayah-piece.is-active,
+.site .ayah-text-button[aria-current="true"] {
+  background: color-mix(in oklab, var(--gold) 18%, transparent);
+}
+.site
+  :is(
+    .prayer-tile,
+    .qibla-result,
+    .zakat-result,
+    .preview-time,
+    .names-grid a,
+    .bookmark-links a,
+    .calendar-cell
+  ) {
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  color: var(--ink);
+}
+.site :is(.calendar-cell.is-today, .preview-time.is-next, .prayer-tile.is-next) {
+  background: color-mix(in oklab, var(--gold) 20%, var(--surface));
+  border-color: var(--gold);
+}
+.site :is(.install-dialog, .tafsir-dialog) {
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--line-gold);
+  border-radius: 24px;
+  box-shadow: 0 40px 100px -30px #000000cc;
+}
+.site :is(.install-dialog, .tafsir-dialog)::backdrop {
+  background: #030a08b3;
+  backdrop-filter: blur(6px);
+}
+.site .text-link,
+.site .dhikr-meta a,
+.site .panel-description a {
+  color: var(--gold-ink);
+}
+
+/* ---------- Footer + dock ---------- */
+.site .site-footer {
+  background: color-mix(in oklab, var(--surface) 70%, transparent);
+  border-top: 1px solid transparent;
+  border-image: linear-gradient(to left, transparent, var(--line-gold), transparent) 1;
+}
+.site .footer-brand strong {
+  font-family: var(--display);
+  color: var(--deep);
+}
+.site .footer-inner p,
+.site .footer-inner a {
+  color: var(--muted-ink);
+}
+.site .footer-inner a:hover {
+  color: var(--gold-ink);
+}
+.site .mobile-dock {
+  background: var(--glass);
+  backdrop-filter: blur(18px) saturate(1.4);
+  border-color: var(--line-gold);
+}
+.site .mobile-dock a {
+  color: var(--muted-ink);
+  border-radius: 16px;
+}
+.site .mobile-dock a.active {
+  background: color-mix(in oklab, var(--gold) 18%, transparent);
+  color: var(--gold-ink);
+}
+
+/* ---------- Motion ---------- */
+@keyframes noor-sheen {
+  0%,
+  55% {
+    background-position: 120% 0;
+  }
+  100% {
+    background-position: -120% 0;
+  }
+}
+@keyframes noor-rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .site main > * > * {
+    /* "backwards", never "both": a finished animation that still holds a transform traps
+       fixed-position children (the full-screen reader) inside the animated box. */
+    animation: noor-rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+  }
+  .site main > * > *:nth-child(2) {
+    animation-delay: 0.07s;
+  }
+  .site main > * > *:nth-child(3) {
+    animation-delay: 0.14s;
+  }
+  .site main > * > *:nth-child(4) {
+    animation-delay: 0.21s;
+  }
+  .site main > * > *:nth-child(n + 5) {
+    animation-delay: 0.28s;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .site .prayer-hero::after {
+    animation: none;
+  }
+}
+
+/* Small-screen layout safeguards */
+@media (max-width: 700px) {
+  .site,
+  .site > main,
+  .site .page-wrap {
+    min-width: 0;
+  }
+
+  .site .footer-inner {
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px 14px;
+    padding-block: 14px;
+  }
+
+  .site .footer-inner > * {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .site .footer-inner > a {
+    margin-inline-start: 0;
+  }
+
+  .site .footer-credit {
+    flex-wrap: wrap;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    border-radius: 14px;
+  }
+
+  .site .install-dialog,
+  .site .tafsir-dialog {
+    width: calc(100% - 24px);
+    max-width: 560px;
+    max-height: calc(100dvh - 24px);
+    overflow: auto;
+    box-sizing: border-box;
+  }
+}
+
+/* Keep the source line clear of the last line of Quran-font text. */
+.site .dhikr-meta {
+  margin-top: 12px;
+}
+
+/* Khatma progress bar */
+.site .khatma-progress {
+  appearance: none;
+  height: 10px;
+  border: 0;
+  border-radius: 999px;
+  overflow: hidden;
+  background: var(--tint);
+  accent-color: var(--gold);
+}
+.site .khatma-progress::-webkit-progress-bar {
+  background: var(--tint);
+}
+.site .khatma-progress::-webkit-progress-value {
+  background: linear-gradient(to left, var(--gold-bright), var(--gold));
+  border-radius: 999px;
+}
+.site .khatma-progress::-moz-progress-bar {
+  background: var(--gold);
+}
+
+/* ---------- Quran reading ---------- */
+.site .quran-reader {
+  padding: clamp(16px, 3.4vw, 38px);
+}
+.site .surah-heading {
+  position: relative;
+  margin-top: 14px;
+  padding: 26px 16px 22px;
+  border: 1px solid var(--line-gold);
+  border-radius: 22px;
+  background:
+    radial-gradient(
+      80% 120% at 50% 0%,
+      color-mix(in oklab, var(--gold) 16%, transparent),
+      transparent 70%
+    ),
+    var(--surface-2);
+  box-shadow:
+    inset 0 0 0 5px var(--surface),
+    inset 0 0 0 6px color-mix(in oklab, var(--gold) 35%, transparent);
+}
+.site .surah-heading-ornament {
+  color: var(--gold);
+  font-size: 30px;
+  line-height: 1.4;
+}
+.site .surah-heading h2 {
+  font:
+    700 clamp(2.4rem, 7vw, 3.4rem) / 1.7 "Amiri Quran",
+    var(--display);
+  background: var(--heading-grad);
+  background-clip: text;
+  color: transparent;
+}
+.site .surah-heading .basmala {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin: 14px 0 0;
+  font:
+    clamp(1.5rem, 5vw, 2rem) / 2.2 "Amiri Quran",
+    serif;
+  color: var(--gold-ink);
+}
+.site .surah-heading .basmala::before,
+.site .surah-heading .basmala::after {
+  content: "";
+  flex: 1;
+  max-width: 120px;
+  height: 1px;
+  background: linear-gradient(to left, transparent, var(--gold));
+}
+.site .surah-heading .basmala::after {
+  transform: scaleX(-1);
+}
+
+.site .study-toolbar {
+  gap: 10px;
+  margin: 18px 0;
+}
+.site .view-toggle {
+  display: inline-flex;
+  padding: 4px;
+  gap: 4px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface-2);
+}
+.site .view-toggle button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 34px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--muted-ink);
+  font-weight: 600;
+  font-size: 0.9rem;
+  transition:
+    background 0.2s,
+    color 0.2s;
+}
+.site .view-toggle button:hover {
+  color: var(--gold-ink);
+}
+.site .view-toggle button[aria-pressed="true"] {
+  background: linear-gradient(135deg, var(--gold-bright), var(--gold));
+  color: #14261d;
+  box-shadow: 0 6px 16px -8px var(--gold);
+}
+.site .bookmark-hint {
+  text-align: center;
+  margin: 18px 0 0;
+}
+
+/* The reading text: generous leading so marks never touch the line above. */
+.site .quran-study .ayah-flow {
+  padding: 18px 0 26px;
+  line-height: 2.7;
+  word-spacing: 0.06em;
+  text-align: start;
+  color: var(--deep);
+  font-feature-settings: "kern", "liga";
+  text-rendering: optimizeLegibility;
+}
+@media (min-width: 900px) {
+  .site .quran-study .ayah-flow:not(.is-verses) {
+    text-align: justify;
+    text-align-last: start;
+  }
+}
+.site .ayah-tail {
+  white-space: nowrap;
+}
+.site .ayah-piece {
+  border-radius: 12px;
+  transition: background 0.25s;
+}
+.site .ayah-text-button:hover,
+.site .ayah-text-button:focus-visible {
+  text-decoration: none;
+}
+.site .ayah-piece:hover {
+  background: color-mix(in oklab, var(--gold) 8%, transparent);
+}
+.site .ayah-piece.is-current-ayah {
+  background: color-mix(in oklab, var(--gold) 11%, transparent);
+}
+.site .ayah-piece {
+  box-decoration-break: clone;
+  padding-block: 0.12em;
+}
+.site .ayah-piece:target {
+  background: color-mix(in oklab, var(--gold) 24%, transparent);
+}
+
+/* Ayah marker: a small gold roundel that scales with the text. */
+.site .ayah-number {
+  display: inline-grid;
+  place-items: center;
+  min-width: 2.25em;
+  height: 2.25em;
+  padding: 0 0.3em;
+  margin-inline: 1em 1.9em;
+  font: 700 0.4em / 1 var(--arabic);
+  vertical-align: middle;
+  border: 1px solid var(--gold);
+  border-radius: 999px;
+  background: color-mix(in oklab, var(--gold) 12%, var(--surface));
+  color: var(--gold-ink);
+  box-shadow:
+    0 0 0 3px var(--surface),
+    0 0 0 4px color-mix(in oklab, var(--gold) 45%, transparent);
+  transition:
+    transform 0.2s,
+    background 0.2s;
+}
+.site .ayah-number:hover {
+  transform: scale(1.12);
+  background: color-mix(in oklab, var(--gold) 28%, var(--surface));
+}
+.site .ayah-number.is-bookmarked {
+  background: linear-gradient(145deg, var(--gold-bright), var(--gold));
+  border-color: var(--gold-bright);
+  color: #14261d;
+}
+
+/* One ayah per row */
+.site .ayah-flow.is-verses {
+  padding-top: 10px;
+}
+.site .ayah-flow.is-verses .ayah-piece {
+  display: block;
+  position: relative;
+  padding: 0.28em 0.5em 0.28em 0.35em;
+  border-radius: 18px;
+}
+.site .ayah-flow.is-verses .ayah-piece + .ayah-piece {
+  margin-top: 0.3em;
+}
+.site .ayah-flow.is-verses .ayah-piece + .ayah-piece::before {
+  content: "";
+  position: absolute;
+  top: -0.15em;
+  inset-inline: 12%;
+  height: 1px;
+  background: linear-gradient(to left, transparent, var(--line-gold), transparent);
+  opacity: 0.7;
+}
+.site .ayah-flow.is-verses .ayah-piece.is-current-ayah {
+  box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--gold) 45%, transparent);
+}
+
+/* Full-screen quiet reading */
+.site .quiet-reading {
+  background:
+    radial-gradient(
+      70vw 50vh at 50% -10%,
+      color-mix(in oklab, var(--paper-glow-b) 55%, transparent),
+      transparent 70%
+    ),
+    var(--paper);
+  padding: 0 clamp(16px, 5vw, 64px) 64px;
+}
+.site .quiet-reading .study-toolbar {
+  margin: 0 calc(-1 * clamp(16px, 5vw, 64px)) 10px;
+  padding: 12px clamp(16px, 5vw, 64px);
+  background: var(--glass);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--line);
+}
+.site .quiet-reading .study-toolbar strong {
+  font:
+    700 1.5rem/1.8 "Amiri Quran",
+    serif;
+  color: var(--gold-ink);
+}
+.site .quiet-reading .ayah-flow,
+.site .quiet-reading .bookmark-hint {
+  max-width: 780px;
+}
+
+@media (max-width: 600px) {
+  .site .quran-study .ayah-flow {
+    font-size: clamp(23px, 6.3vw, 27px);
+    line-height: 2.45;
+  }
+
+  .site .quran-study .ayah-number {
+    margin-inline: 0.45em 0.65em;
+  }
+}
+
+/* A calmer reading rhythm for daily adhkar. */
+.site .adhkar-page .adhkar-intro {
+  min-height: 174px;
+  padding: clamp(24px, 4vw, 42px);
+  border-radius: 28px;
+}
+
+.site .adhkar-intro h1 {
+  font-size: clamp(2.25rem, 5vw, 3.5rem);
+}
+
+.site .adhkar-intro p:not(.eyebrow) {
+  max-width: 42rem;
+  line-height: 1.9;
+}
+
+.site .adhkar-tabs {
+  gap: 10px;
+  padding: 4px 2px 12px;
+  margin-bottom: 14px;
+}
+
+.site .adhkar-tab {
+  min-height: 48px;
+  padding-inline: 18px;
+}
+
+.site .adhkar-list-section {
+  padding: clamp(18px, 3.2vw, 34px);
+  border-radius: 26px;
+  box-shadow: 0 16px 42px -34px color-mix(in oklab, var(--deep) 45%, transparent);
+}
+
+.site .adhkar-list-heading {
+  align-items: flex-start;
+  gap: 22px;
+  margin-bottom: 24px;
+}
+
+.site .adhkar-heading-copy {
+  min-width: 0;
+  flex: 1;
+}
+
+.site .adhkar-list-heading h2 {
+  margin: 0;
+  color: var(--deep);
+  font-size: clamp(1.65rem, 3.4vw, 2.25rem);
+  line-height: 1.5;
+}
+
+.site .adhkar-list-heading p:not(.eyebrow) {
+  margin-top: 5px;
+}
+
+.site .adhkar-progress {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  max-width: 330px;
+  margin-top: 18px;
+  color: var(--muted-ink);
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.site .adhkar-progress-track {
+  flex: 1;
+  min-width: 70px;
+  height: 7px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--tint);
+}
+
+.site .adhkar-progress-track span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(to left, var(--gold-bright), var(--gold));
+  transition: width 220ms ease;
+}
+
+.site .reset-counts {
+  min-height: 46px;
+  padding-inline: 15px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.site .dhikr-list {
+  gap: 14px;
+}
+
+.site .dhikr-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: clamp(16px, 3vw, 32px);
+  padding: clamp(17px, 2.5vw, 26px);
+  border-radius: 22px;
+  background:
+    radial-gradient(
+      90% 120% at 100% 0%,
+      color-mix(in oklab, var(--gold) 8%, transparent),
+      transparent 64%
+    ),
+    var(--surface);
+  transition:
+    border-color 180ms ease,
+    box-shadow 180ms ease,
+    transform 180ms ease;
+}
+
+.site .dhikr-card:hover {
+  border-color: var(--line-gold);
+  box-shadow: 0 14px 32px -28px color-mix(in oklab, var(--deep) 48%, transparent);
+  transform: translateY(-1px);
+}
+
+.site .dhikr-card-copy {
+  min-width: 0;
+}
+
+.site .dhikr-text {
+  font-size: clamp(1.55rem, 2.5vw, 2rem);
+  line-height: 2.05;
+  overflow-wrap: anywhere;
+}
+
+.site .dhikr-meta {
+  margin-top: 12px;
+  line-height: 1.8;
+}
+
+.site .dhikr-meta a,
+.site .dhikr-meta > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--muted-ink);
+}
+
+.site .dhikr-meta a:hover {
+  color: var(--gold-ink);
+}
+
+.site .dhikr-counter {
+  min-width: 104px;
+  min-height: 82px;
+  border-radius: 20px;
+}
+
+.site .dhikr-counter .counter-label {
+  font-size: 0.76rem;
+}
+
+.site .tasbih-list-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.site .tasbih-list-heading h3 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  color: var(--deep);
+  font-size: 1.1rem;
+}
+
+.site .tasbih-list-heading p {
+  margin: 4px 0 0;
+  color: var(--muted-ink);
+  font-size: 0.83rem;
+}
+
+.site .tasbih-list-heading > span {
+  flex: 0 0 auto;
+  padding: 5px 10px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--muted-ink);
+  font-size: 0.75rem;
+}
+
+.site .tasbih-bead-list {
+  display: grid;
+  gap: 8px;
+}
+
+.site .tasbih-bead {
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  background: var(--surface-2);
+  transition:
+    border-color 180ms ease,
+    background 180ms ease;
+}
+
+.site .tasbih-bead.is-selected {
+  border-color: var(--gold);
+  background: color-mix(in oklab, var(--gold) 10%, var(--surface));
+}
+
+.site .tasbih-bead-choice {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  text-align: start;
+}
+
+.site .tasbih-bead-check {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  flex: 0 0 22px;
+  border: 1px solid var(--line-strong);
+  border-radius: 50%;
+  color: #14261d;
+}
+
+.site .tasbih-bead.is-selected .tasbih-bead-check {
+  border-color: var(--gold);
+  background: var(--gold);
+}
+
+.site .tasbih-bead-copy {
+  display: grid;
+  flex: 1;
+  min-width: 0;
+  gap: 3px;
+}
+
+.site .tasbih-bead-copy strong {
+  font-family: var(--reading);
+  font-size: 1.2rem;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+
+.site .tasbih-bead-copy small {
+  color: var(--muted-ink);
+  font-size: 0.75rem;
+  line-height: 1.65;
+}
+
+.site .tasbih-bead-count {
+  display: grid;
+  place-items: center;
+  min-width: 38px;
+  min-height: 38px;
+  padding-inline: 5px;
+  border-radius: 50%;
+  background: color-mix(in oklab, var(--gold) 12%, var(--surface));
+  color: var(--gold-ink);
+  font-variant-numeric: tabular-nums;
+  font-weight: 800;
+}
+
+.site .tasbih-bead-source {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 32px;
+  margin-inline-start: 32px;
+  color: var(--gold-ink);
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+@media (max-width: 700px) {
+  .site .adhkar-page .adhkar-intro {
+    min-height: 0;
+    padding: 22px 20px;
+    border-radius: 22px;
+  }
+
+  .site .adhkar-intro .intro-symbol {
+    width: 46px;
+    height: 46px;
+    flex: 0 0 46px;
+  }
+
+  .site .adhkar-tabs {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    overscroll-behavior-inline: contain;
+    scrollbar-width: thin;
+    margin-inline: -2px;
+    padding: 4px 2px 12px;
+  }
+
+  .site .adhkar-tab {
+    flex: 0 0 auto;
+    min-height: 48px;
+  }
+
+  .site .adhkar-list-section {
+    padding: 18px 14px;
+    border-radius: 21px;
+  }
+
+  .site .adhkar-list-heading {
+    flex-direction: column;
+    gap: 14px;
+    margin-bottom: 18px;
+  }
+
+  .site .adhkar-progress {
+    width: 100%;
+    max-width: none;
+  }
+
+  .site .reset-counts {
+    align-self: flex-start;
+  }
+
+  .site .dhikr-list {
+    gap: 10px;
+  }
+
+  .site .dhikr-card {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+    padding: 17px 15px;
+    border-radius: 18px;
+  }
+
+  .site .dhikr-text {
+    font-size: clamp(1.5rem, 6vw, 1.8rem);
+    line-height: 2.15;
+  }
+
+  .site .dhikr-counter {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    min-height: 54px;
+    padding-inline: 15px;
+    border-radius: 15px;
+  }
+
+  .site .counter-number {
+    font-size: 1.35rem;
+  }
+
+  .site .tasbih-list-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 420px) {
+  .site .tasbih-panel {
+    padding: 16px 12px;
+  }
+
+  .site .tasbih-counter-card {
+    min-height: 270px;
+    padding-inline: 10px;
+  }
+
+  .site .tasbih-button {
+    width: min(58vw, 190px);
+  }
+
+  .site .tasbih-tools {
+    padding: 14px 11px;
+  }
+
+  .site .tasbih-bead-copy strong {
+    font-size: 1.08rem;
+  }
+}
