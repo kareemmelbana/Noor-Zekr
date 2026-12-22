@@ -1525,19 +1525,20 @@ html:has(.site[data-theme="light"]) body {
   grid-template-columns: auto minmax(0, 1fr) auto;
   align-items: center;
   gap: 10px;
-  width: min(100%, 330px);
-  padding: 10px 12px;
+  min-width: 0;
+  padding: 12px 14px;
   border: 1px solid var(--line-gold);
-  border-radius: 17px;
+  border-radius: 21px;
   background:
     radial-gradient(
-      100% 140% at 100% 0%,
-      color-mix(in oklab, var(--gold) 16%, transparent),
-      transparent 75%
+      95% 150% at 0% 100%,
+      color-mix(in oklab, var(--gold) 15%, transparent),
+      transparent 65%
     ),
-    var(--surface);
-  color: var(--ink);
+    linear-gradient(135deg, var(--panel-2), var(--panel));
+  color: var(--on-panel);
   text-align: start;
+  box-shadow: inset 0 1px 0 #ffffff12;
   transition:
     border-color 180ms ease,
     transform 180ms ease,
@@ -1556,9 +1557,9 @@ html:has(.site[data-theme="light"]) body {
   width: 39px;
   height: 39px;
   border: 1px solid var(--line-gold);
-  border-radius: 13px;
-  background: color-mix(in oklab, var(--gold) 14%, var(--surface));
-  color: var(--gold-ink);
+  border-radius: 50%;
+  background: color-mix(in oklab, var(--gold) 14%, var(--panel));
+  color: var(--gold-bright);
 }
 
 .site .ramadan-countdown-copy {
@@ -1568,12 +1569,12 @@ html:has(.site[data-theme="light"]) body {
 }
 
 .site .ramadan-countdown-copy strong {
-  color: var(--deep);
+  color: var(--on-panel);
   font-size: 0.88rem;
 }
 
 .site .ramadan-countdown-copy small {
-  color: var(--muted-ink);
+  color: color-mix(in oklab, var(--on-panel) 72%, var(--panel));
   font-size: 0.69rem;
   font-weight: 400;
   line-height: 1.55;
@@ -1583,23 +1584,73 @@ html:has(.site[data-theme="light"]) body {
 .site .ramadan-countdown-number {
   display: grid;
   place-items: center;
-  min-width: 44px;
-  min-height: 44px;
-  padding-inline: 5px;
-  border-radius: 14px;
-  background: color-mix(in oklab, var(--gold) 15%, var(--surface));
-  color: var(--gold-ink);
+  min-width: 62px;
+  min-height: 62px;
+  padding-inline: 7px;
+  border: 1px solid color-mix(in oklab, var(--gold) 48%, transparent);
+  border-radius: 19px;
+  background: color-mix(in oklab, var(--gold) 12%, var(--panel));
+  color: var(--gold-bright);
   font-variant-numeric: tabular-nums;
 }
 
 .site .ramadan-countdown-number b {
-  font-size: 1.13rem;
+  font-size: 1.55rem;
   line-height: 1.2;
 }
 
 .site .ramadan-countdown-number small {
-  font-size: 0.62rem;
+  font-size: 0.68rem;
   line-height: 1.2;
+}
+
+.site .today-date {
+  width: min(100%, 560px);
+  min-width: 0;
+  text-align: start;
+}
+
+.site .today-date-label {
+  padding-inline: 3px;
+}
+
+.site .today-date-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 9px;
+  width: 100%;
+}
+
+.site .today-calendar-link {
+  min-width: 0;
+  min-height: 86px;
+  padding: 12px 14px;
+  border-radius: 21px;
+  background:
+    radial-gradient(
+      90% 120% at 100% 0%,
+      color-mix(in oklab, var(--panel-2) 20%, transparent),
+      transparent 72%
+    ),
+    var(--surface);
+  box-shadow: inset 0 1px 0 color-mix(in oklab, var(--on-panel) 7%, transparent);
+}
+
+.site .today-calendar-link > svg {
+  flex: 0 0 auto;
+}
+
+.site .today-calendar-link > span {
+  min-width: 0;
+}
+
+.site .today-calendar-link strong {
+  font-size: 0.9rem;
+}
+
+.site .today-calendar-link small {
+  font-size: 0.75rem;
+  overflow-wrap: anywhere;
 }
 
 @media (max-width: 700px) {
@@ -1685,7 +1736,24 @@ html:has(.site[data-theme="light"]) body {
   }
 
   .site .ramadan-countdown {
-    width: min(100%, 360px);
+    padding: 11px 12px;
+    border-radius: 18px;
+  }
+
+  .site .today-date-actions {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+  }
+
+  .site .ramadan-countdown-number {
+    min-width: 54px;
+    min-height: 54px;
+  }
+
+  .site .today-calendar-link {
+    min-height: 68px;
+    padding: 10px 12px;
+    border-radius: 17px;
   }
 }
 

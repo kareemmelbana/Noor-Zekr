@@ -151,36 +151,38 @@ export function TodayDashboard() {
           <h1>أهلًا بك في نور وذِكر</h1>
         </div>
         <div className="today-date">
-          <span>{dateLabel}</span>
-          <Link
-            to="/guide"
-            search={{ section: "calendar" }}
-            className="ramadan-countdown"
-            aria-label={
-              ramadanDays === 0
-                ? "نحن في شهر رمضان، افتح التقويم الهجري"
-                : `باقي ${ramadanDays ?? "…"} يومًا على رمضان بحسب التقويم الهجري التقديري`
-            }
-          >
-            <span className="ramadan-countdown-icon" aria-hidden="true">
-              <Moon size={19} />
-            </span>
-            <span className="ramadan-countdown-copy">
-              <strong>{ramadanDays === 0 ? "رمضان الحالي" : "العدّ التنازلي لرمضان"}</strong>
-              <small>بداية تقديرية وقد تتغير بثبوت الهلال</small>
-            </span>
-            <span className="ramadan-countdown-number" aria-hidden="true">
-              <b>{ramadanDays === 0 ? "بدأ" : (ramadanDays ?? "—").toLocaleString("ar-EG")}</b>
-              <small>{ramadanDays === 0 ? "رمضان" : "يوم"}</small>
-            </span>
-          </Link>
-          <Link to="/guide" search={{ section: "calendar" }} className="today-calendar-link">
-            <CalendarDays size={22} aria-hidden="true" />
-            <span>
-              <strong>التقويم الهجري</strong>
-              <small>{hijri || "عرض تاريخ اليوم"}</small>
-            </span>
-          </Link>
+          <span className="today-date-label">{dateLabel}</span>
+          <div className="today-date-actions">
+            <Link
+              to="/guide"
+              search={{ section: "calendar" }}
+              className="ramadan-countdown"
+              aria-label={
+                ramadanDays === 0
+                  ? "نحن في شهر رمضان، افتح التقويم الهجري"
+                  : `باقي ${ramadanDays ?? "…"} يومًا على رمضان بحسب التقويم الهجري التقديري`
+              }
+            >
+              <span className="ramadan-countdown-icon" aria-hidden="true">
+                <Moon size={19} />
+              </span>
+              <span className="ramadan-countdown-copy">
+                <strong>{ramadanDays === 0 ? "رمضان الحالي" : "العدّ التنازلي لرمضان"}</strong>
+                <small>بداية تقديرية وقد تتغير بثبوت الهلال</small>
+              </span>
+              <span className="ramadan-countdown-number" aria-hidden="true">
+                <b>{ramadanDays === 0 ? "بدأ" : (ramadanDays ?? "—").toLocaleString("ar-EG")}</b>
+                <small>{ramadanDays === 0 ? "رمضان" : "يوم"}</small>
+              </span>
+            </Link>
+            <Link to="/guide" search={{ section: "calendar" }} className="today-calendar-link">
+              <CalendarDays size={22} aria-hidden="true" />
+              <span>
+                <strong>التقويم الهجري</strong>
+                <small>{hijri || "عرض تاريخ اليوم"}</small>
+              </span>
+            </Link>
+          </div>
         </div>
       </div>
       <VisitorGuide />
