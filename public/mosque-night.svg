@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 430" fill="none">
+  <defs>
+    <linearGradient id="sky" x1="280" y1="20" x2="280" y2="420" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#164c4b"/><stop offset="1" stop-color="#0d3434"/>
+    </linearGradient>
+    <linearGradient id="stone" x1="100" y1="170" x2="420" y2="395" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#e9c487"/><stop offset=".48" stop-color="#c99555"/><stop offset="1" stop-color="#9b673b"/>
+    </linearGradient>
+    <linearGradient id="dome" x1="205" y1="200" x2="340" y2="320" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#f2d49a"/><stop offset=".48" stop-color="#d1a263"/><stop offset="1" stop-color="#a77743"/>
+    </linearGradient>
+    <pattern id="tiles" width="28" height="28" patternUnits="userSpaceOnUse">
+      <path d="M14 0 18 10 28 14 18 18 14 28 10 18 0 14 10 10Z" stroke="#d8ba80" stroke-opacity=".19" stroke-width=".8"/>
+      <path d="M0 0 28 28M28 0 0 28" stroke="#d8ba80" stroke-opacity=".09" stroke-width=".7"/>
+    </pattern>
+    <clipPath id="arch"><path d="M70 410V182C70 105 154 62 280 13c126 49 210 92 210 169v228Z"/></clipPath>
+    <g id="minaret">
+      <path d="M-15 0h30v-95h-30Z" fill="url(#stone)" stroke="#8f613a"/>
+      <path d="M-19-95h38v-8h-38zM-15-124h30l-3 21h-24z" fill="#d5a968" stroke="#95623a"/>
+      <path d="M-11-124h22v-37h-22z" fill="url(#stone)" stroke="#95623a"/>
+      <path d="M-15-161h30l-3-6h-24z" fill="#e5bb7c" stroke="#95623a"/>
+      <path d="M-10-168c-2-9 4-16 10-23 6 7 12 14 10 23Z" fill="url(#dome)" stroke="#95623a"/>
+      <path d="M0-191v-10" stroke="#e9c68b" stroke-width="2"/>
+      <path d="M-4-129v-15q4-9 8 0v15zM-5-15v-40q5-12 10 0v40z" fill="#765039"/>
+      <path d="M-15-89h30m-30 6h30m-30 12h30m-30 8h30m-30 42h30" stroke="#98633d" stroke-width="1.5"/>
+    </g>
+    <g id="window"><path d="M0 34V12Q0 6 9 0q9 6 9 12v22z" fill="#62462f" stroke="#f0c889" stroke-width="2"/><path d="M9 8v25M2 18h14" stroke="#d8a86a" stroke-width="1"/></g>
+  </defs>
+  <g clip-path="url(#arch)">
+    <path fill="url(#sky)" d="M60 0h440v430H60z"/>
+    <path fill="url(#tiles)" d="M60 0h440v430H60z"/>
+    <g fill="#f4d79b">
+      <path d="m375 75 2 5 5 2-5 2-2 5-2-5-5-2 5-2zM183 103l1.5 4 4 1.5-4 1.5-1.5 4-1.5-4-4-1.5 4-1.5zM411 139l1.5 4 4 1.5-4 1.5-1.5 4-1.5-4-4-1.5 4-1.5z"/>
+      <circle cx="220" cy="75" r="1.5"/><circle cx="151" cy="154" r="1.5"/><circle cx="346" cy="112" r="1.4"/><circle cx="298" cy="54" r="1.4"/><circle cx="397" cy="105" r="1.3"/>
+      <path d="M309 66a24 24 0 1 0 27 34 22 22 0 0 1-27-34Z"/>
+    </g>
+    <path d="M50 331q45-31 90-11t91-4q42-23 78-7t74 0q51-27 117 17v104H50z" fill="#163e3b"/>
+    <g opacity=".9">
+      <use href="#minaret" transform="translate(145 350) scale(.91)"/>
+      <use href="#minaret" transform="translate(415 350) scale(.91)"/>
+    </g>
+    <path d="M166 301h228v80H166z" fill="url(#stone)" stroke="#94633c" stroke-width="2"/>
+    <path d="M157 299h246v9H157zM165 314h230v5H165zM156 371h248v12H156z" fill="#e2b77a" stroke="#94633c"/>
+    <path d="M205 279h150v24H205z" fill="url(#stone)" stroke="#94633c"/>
+    <path d="M205 280c-6-31 19-54 48-72 15-10 24-22 27-37 3 15 12 27 27 37 29 18 54 41 48 72Z" fill="url(#dome)" stroke="#9c6b3e" stroke-width="2"/>
+    <g stroke="#9e713f" stroke-width="1.3" opacity=".65">
+      <path d="M280 177c-4 37-57 48-59 103M280 177c-2 38-37 57-38 103M280 177c0 37-15 61-15 103M280 177c4 37 57 48 59 103M280 177c2 38 37 57 38 103M280 177c0 37 15 61 15 103"/>
+      <path d="M206 266q74 13 148 0M207 274q73 10 146 0"/>
+    </g>
+    <path d="M280 172v-18" stroke="#e9c487" stroke-width="2.5"/>
+    <path d="M278 146a7 7 0 1 0 9 10 6 6 0 0 1-9-10Z" fill="#e9c487"/>
+    <path d="M194 302h172v70H194z" fill="url(#stone)" stroke="#94633c"/>
+    <path d="M248 372v-37q0-18 32-35 32 17 32 35v37z" fill="#f0c889" stroke="#94633c" stroke-width="2"/>
+    <path d="M257 372v-34q0-15 23-28 23 13 23 28v34z" fill="#654730"/>
+    <path d="M280 315v57m-21-26h42" stroke="#c18c50" stroke-width="1.5"/>
+    <use href="#window" transform="translate(207 326)"/><use href="#window" transform="translate(335 326)"/>
+    <use href="#window" transform="translate(173 328) scale(.8)"/><use href="#window" transform="translate(374 328) scale(.8)"/>
+    <path d="M130 382h300v8H130zM115 390h330v8H115zM98 398h364v10H98z" fill="url(#stone)" stroke="#94633c"/>
+    <path d="M50 412q115-10 230 0t230 0v20H50z" fill="#0d3030"/>
+  </g>
+  <path d="M70 410V182C70 105 154 62 280 13c126 49 210 92 210 169v228" stroke="#d5af71" stroke-width="2"/>
+  <path d="M78 409V184c0-70 80-112 202-161 122 49 202 91 202 161v225" stroke="#d5af71" stroke-opacity=".55"/>
+</svg>

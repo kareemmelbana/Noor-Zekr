@@ -1,0 +1,4 @@
+- [ ] Apply the chosen name, «نور وذِكر», across the site.
+- [ ] Build the Arabic home, Quran, adhkar, and dua pages with shared navigation.
+- [ ] Verify the main pages in the running preview.
+- [ ] Add any extra religious sections the user selects.
