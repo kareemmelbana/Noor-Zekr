@@ -22,7 +22,14 @@ import {
 } from "@/lib/daily-progress";
 import { preferredCity, usePrayerPreferences } from "@/lib/prayer-preferences";
 import { VisitorGuide } from "@/components/visitor-guide";
-import { cities, currentWird, formatPrayerTime, prayerTimes, todayInZone } from "@/lib/prayer-times";
+import {
+  cities,
+  currentWird,
+  formatPrayerTime,
+  prayerTimes,
+  todayInZone,
+} from "@/lib/prayer-times";
+import { daysUntilRamadan } from "@/lib/ramadan-countdown";
 
 const dailyCards = [
   {
@@ -132,6 +139,7 @@ export function TodayDashboard() {
         year: "numeric",
       }).format(now)
     : "";
+  const ramadanDays = day ? daysUntilRamadan(day) : null;
   const doneCount = dailyCards.filter((card) => completed.includes(card.id)).length;
   return (
     <>
@@ -144,6 +152,28 @@ export function TodayDashboard() {
         </div>
         <div className="today-date">
           <span>{dateLabel}</span>
+          <Link
+            to="/guide"
+            search={{ section: "calendar" }}
+            className="ramadan-countdown"
+            aria-label={
+              ramadanDays === 0
+                ? "نحن في شهر رمضان، افتح التقويم الهجري"
+                : `باقي ${ramadanDays ?? "…"} يومًا على رمضان بحسب التقويم الهجري التقديري`
+            }
+          >
+            <span className="ramadan-countdown-icon" aria-hidden="true">
+              <Moon size={19} />
+            </span>
+            <span className="ramadan-countdown-copy">
+              <strong>{ramadanDays === 0 ? "رمضان الحالي" : "العدّ التنازلي لرمضان"}</strong>
+              <small>بداية تقديرية وقد تتغير بثبوت الهلال</small>
+            </span>
+            <span className="ramadan-countdown-number" aria-hidden="true">
+              <b>{ramadanDays === 0 ? "بدأ" : (ramadanDays ?? "—").toLocaleString("ar-EG")}</b>
+              <small>{ramadanDays === 0 ? "رمضان" : "يوم"}</small>
+            </span>
+          </Link>
           <Link to="/guide" search={{ section: "calendar" }} className="today-calendar-link">
             <CalendarDays size={22} aria-hidden="true" />
             <span>
@@ -197,7 +227,11 @@ export function TodayDashboard() {
                 <span className="sr-only">المدينة</span>
                 <select
                   value={preferences.customCity ? "custom" : preferences.cityIndex}
-                  onChange={(e) => e.target.value === "custom" ? undefined : update({ cityIndex: Number(e.target.value) })}
+                  onChange={(e) =>
+                    e.target.value === "custom"
+                      ? undefined
+                      : update({ cityIndex: Number(e.target.value) })
+                  }
                 >
                   {preferences.customCity && <option value="custom">موقعي الحالي</option>}
                   {cities.map((item, index) => (
@@ -261,12 +295,25 @@ export function TodayDashboard() {
       </div>
       {currentPractice && (
         <section className="current-practice" aria-label="دلوقتي">
-          <span className="section-icon"><currentPractice.icon size={22} /></span>
-          <div><p className="eyebrow">دلوقتي</p><strong>{currentPractice.detail}</strong></div>
+          <span className="section-icon">
+            <currentPractice.icon size={22} />
+          </span>
+          <div>
+            <p className="eyebrow">دلوقتي</p>
+            <strong>{currentPractice.detail}</strong>
+          </div>
           {currentPractice.href === "/quran" ? (
-            <Link to="/quran" search={{ surah: lastSurah ?? 1 }} className="ritual-open">افتح القسم <ArrowLeft size={15} /></Link>
+            <Link to="/quran" search={{ surah: lastSurah ?? 1 }} className="ritual-open">
+              افتح القسم <ArrowLeft size={15} />
+            </Link>
           ) : (
-            <Link to="/adhkar" search={{ time: "time" in currentPractice ? currentPractice.time : "morning" }} className="ritual-open">افتح القسم <ArrowLeft size={15} /></Link>
+            <Link
+              to="/adhkar"
+              search={{ time: "time" in currentPractice ? currentPractice.time : "morning" }}
+              className="ritual-open"
+            >
+              افتح القسم <ArrowLeft size={15} />
+            </Link>
           )}
         </section>
       )}
